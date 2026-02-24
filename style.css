@@ -1,0 +1,416 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --accent: #c0fe38;
+    --accent-dark: #8cbf1a;
+    --bg-dark: #0a0a1e;
+    --bg-card: #12122a;
+    --text: #ecf0f1;
+    --gold: #f39c12;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-dark);
+    font-family: 'Press Start 2P', monospace;
+    color: var(--text);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* ===== CHARACTER CREATION ===== */
+#charCreate {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #0a0a1e 0%, #1a1a3e 50%, #0d1b0d 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.create-container {
+    background: rgba(18, 18, 42, 0.95);
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 32px 40px;
+    max-width: 560px;
+    width: 90%;
+    box-shadow: 0 0 60px rgba(192, 254, 56, 0.15), inset 0 0 30px rgba(192, 254, 56, 0.03);
+}
+
+.create-title {
+    color: var(--accent);
+    font-size: 22px;
+    text-align: center;
+    text-shadow: 0 0 20px rgba(192, 254, 56, 0.5);
+    margin-bottom: 4px;
+}
+
+.create-subtitle {
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 10px;
+    margin-bottom: 28px;
+}
+
+.create-section {
+    margin-bottom: 22px;
+}
+
+.create-label {
+    display: block;
+    color: var(--accent);
+    font-size: 9px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.create-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: #1a1a3e;
+    border: 2px solid #2a2a5e;
+    border-radius: 8px;
+    color: var(--accent);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.create-input:focus {
+    border-color: var(--accent);
+}
+
+.create-input::placeholder {
+    color: #4a4a6e;
+    font-size: 9px;
+}
+
+/* Character Grid */
+.char-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.char-option {
+    background: #1a1a3e;
+    border: 2px solid #2a2a5e;
+    border-radius: 10px;
+    padding: 10px 4px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.char-option:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.char-option.selected {
+    border-color: var(--accent);
+    background: rgba(192, 254, 56, 0.1);
+    box-shadow: 0 0 16px rgba(192, 254, 56, 0.2);
+}
+
+.char-option canvas {
+    image-rendering: pixelated;
+}
+
+.char-option .char-name {
+    font-size: 6px;
+    color: #aaa;
+    margin-top: 4px;
+    display: block;
+}
+
+/* Brand Icon */
+.brand-icon {
+    height: 28px;
+    width: auto;
+    vertical-align: middle;
+    margin: 0 4px;
+    filter: drop-shadow(0 0 8px rgba(192, 254, 56, 0.5));
+}
+
+/* Start Button */
+.start-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    border: none;
+    border-radius: 10px;
+    color: #0a0a1e;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+    text-shadow: none;
+}
+
+.start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(192, 254, 56, 0.4);
+}
+
+/* Load Game Section */
+.load-section {
+    margin-bottom: 4px;
+}
+
+.save-info-box {
+    background: rgba(10, 10, 30, 0.7);
+    border: 1px solid #c0fe38;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 4px;
+}
+
+.save-info-text {
+    color: #bdc3c7;
+    font-size: 7px;
+    margin: 0 0 8px;
+    line-height: 1.6;
+}
+
+.save-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.load-btn {
+    flex: 1;
+    padding: 10px;
+    background: linear-gradient(135deg, #45a049, #2d7a32);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.load-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(69, 160, 73, 0.5);
+}
+
+.delete-save-btn {
+    padding: 10px 14px;
+    background: rgba(231, 76, 60, 0.2);
+    border: 1px solid #e74c3c;
+    border-radius: 8px;
+    color: #e74c3c;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.delete-save-btn:hover {
+    background: rgba(231, 76, 60, 0.4);
+    transform: translateY(-1px);
+}
+
+.or-divider {
+    text-align: center;
+    color: #5d6d7e;
+    font-size: 7px;
+    font-family: 'Press Start 2P', monospace;
+    margin: 8px 0;
+    letter-spacing: 2px;
+}
+
+/* ===== LOADING SCREEN ===== */
+#loading {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #050510 0%, #0a0a1e 40%, #0d0820 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    overflow: hidden;
+}
+
+/* Scanline overlay for retro RPG feel */
+#loading::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg,
+            transparent,
+            transparent 2px,
+            rgba(192, 254, 56, 0.015) 2px,
+            rgba(192, 254, 56, 0.015) 4px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Animated glow corner borders */
+#loading::after {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(192, 254, 56, 0.15);
+    border-radius: 12px;
+    pointer-events: none;
+    animation: borderPulse 3s ease-in-out infinite;
+}
+
+.load-title {
+    color: var(--accent);
+    font-size: 24px;
+    text-shadow: 0 0 30px rgba(192, 254, 56, 0.6), 0 0 60px rgba(192, 254, 56, 0.2);
+    margin-bottom: 16px;
+    animation: titleGlow 2s ease-in-out infinite alternate;
+    position: relative;
+    z-index: 2;
+}
+
+.load-world {
+    color: var(--accent);
+    font-size: 13px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(192, 254, 56, 0.3);
+    animation: fadeSlideIn 0.5s ease-out;
+    position: relative;
+    z-index: 2;
+}
+
+.load-tip {
+    color: #7f8c8d;
+    font-size: 7px;
+    margin-top: 14px;
+    line-height: 2;
+    max-width: 400px;
+    text-align: center;
+    animation: tipFade 2s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+}
+
+.loading-bar {
+    width: 300px;
+    height: 10px;
+    background: rgba(26, 26, 46, 0.8);
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(192, 254, 56, 0.15), inset 0 0 5px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 2;
+}
+
+.loading-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #f39c12, var(--accent));
+    background-size: 200% 100%;
+    animation: loadSlide 1.2s ease-in-out infinite, loadGlow 1.5s ease-in-out infinite;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(192, 254, 56, 0.5);
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes loadSlide {
+    0% {
+        width: 5%;
+    }
+
+    50% {
+        width: 85%;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 0 0 20px rgba(192, 254, 56, 0.4), 0 0 40px rgba(192, 254, 56, 0.1);
+    }
+
+    to {
+        text-shadow: 0 0 40px rgba(192, 254, 56, 0.7), 0 0 80px rgba(192, 254, 56, 0.3);
+    }
+}
+
+@keyframes loadGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 5px rgba(192, 254, 56, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(192, 254, 56, 0.8);
+    }
+}
+
+@keyframes borderPulse {
+
+    0%,
+    100% {
+        border-color: rgba(192, 254, 56, 0.1);
+    }
+
+    50% {
+        border-color: rgba(192, 254, 56, 0.25);
+    }
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes tipFade {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}

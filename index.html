@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Raiku World RPG - Explore the RPG world and learn about Raiku, the execution layer for Solana blockchain">
+    <title>Raiku World</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+</head>
+
+<body>
+    <!-- Character Creation Screen -->
+    <div id="charCreate">
+        <div class="create-container">
+            <h1 class="create-title"><img src="img/brand.png" class="brand-icon" alt="Raiku"> RAIKU WORLD <img
+                    src="img/brand.png" class="brand-icon" alt="Raiku"></h1>
+            <p class="create-subtitle">Explore the World of Raiku</p>
+
+            <div class="create-section">
+                <label class="create-label" for="playerName">Character Name</label>
+                <input type="text" id="playerName" class="create-input" placeholder="Enter your name..." maxlength="16"
+                    autocomplete="off">
+            </div>
+
+            <div class="create-section">
+                <label class="create-label">Choose Your Character</label>
+                <div class="char-grid" id="charGrid">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+
+            <!-- Load Game Section (shown only when save exists) -->
+            <div id="loadGameSection" class="create-section load-section" style="display:none">
+                <label class="create-label">📂 Saved Game Found</label>
+                <div class="save-info-box">
+                    <p id="saveInfoText" class="save-info-text">Loading...</p>
+                    <div class="save-buttons">
+                        <button class="load-btn" onclick="CharCreate.loadGameSave()">
+                            ▶ LOAD GAME
+                        </button>
+                        <button class="delete-save-btn" onclick="CharCreate.deleteSave()">
+                            🗑️ DELETE
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="or-divider">— OR START NEW —</div>
+
+            <button class="start-btn" id="startBtn" onclick="CharCreate.startGame()">
+                ✦ NEW GAME
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading / Transition Screen -->
+    <div id="loading" style="display:none">
+        <h1 class="load-title"><img src="img/brand.png" class="brand-icon" alt="Raiku"> RAIKU WORLD <img
+                src="img/brand.png" class="brand-icon" alt="Raiku"></h1>
+        <p class="load-world" id="loadWorldName">Loading...</p>
+        <div class="loading-bar">
+            <div class="loading-bar-fill"></div>
+        </div>
+        <p class="load-tip" id="loadTip">Exploring the blockchain frontier...</p>
+    </div>
+
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas" style="display:none"></canvas>
+
+    <!-- Scripts (order matters for dependencies) -->
+    <script src="js/sprites.js"></script>
+    <script src="js/worlds.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/dialogue.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/journal.js"></script>
+    <script src="js/worldmap.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/questtracker.js"></script>
+    <script src="js/npc.js"></script>
+    <script src="js/hud.js"></script>
+    <script src="js/emotes.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/photomode.js"></script>
+    <script src="js/glitch.js"></script>
+    <script src="js/ending.js"></script>
+    <script src="js/titlescreen.js"></script>
+    <script src="js/savemanager.js"></script>
+    <script src="js/charcreate.js"></script>
+    <script src="js/game.js"></script>
+</body>
+
+</html>
